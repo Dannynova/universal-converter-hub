@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head>
+<title>Converting Local NNO Coordinates to UTM: A Worked Example | ConverterHub</title>
+<meta name="description" content="How local town-origin coordinates become belt, UTM and WGS84 coordinates in Nigeria, with a fully worked example using the Abeokuta origin.">
+<link rel="canonical" href="https://converterhub.com.ng/nno-to-utm-conversion.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:title" content="Converting Local NNO Coordinates to UTM: A Worked Example">
+<meta property="og:url" content="https://converterhub.com.ng/nno-to-utm-conversion.html"><meta property="og:type" content="article">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%232563eb%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=localStorage.getItem("ch_theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5268090468184213" crossorigin="anonymous"></script>
+<style>.art{max-width:760px;margin:0 auto}.art h1{font-size:1.9rem;font-weight:900;line-height:1.25;margin:8px 0 10px}.art h2{font-size:1.25rem;font-weight:800;margin:30px 0 10px}.art p,.art li{font-size:.95rem;line-height:1.8;color:var(--text-secondary);margin-bottom:12px}.art ul,.art ol{padding-left:22px}.art a{color:var(--brand-primary);font-weight:600}.byline{font-size:.82rem;color:var(--text-muted);margin-bottom:22px}.art table{width:100%;border-collapse:collapse;margin:14px 0}.art th,.art td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:.85rem;text-align:left}.art th{background:var(--bg-subtle);color:var(--text-secondary)}.note{background:var(--bg-subtle);border-left:3px solid var(--brand-primary);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Converting Local NNO Coordinates to UTM: A Worked Example","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"Oluwafemi Adebayo","jobTitle":"Survey Technician and Developer"},"publisher":{"@type":"Organization","name":"ConverterHub","url":"https://converterhub.com.ng"},"mainEntityOfPage":"https://converterhub.com.ng/nno-to-utm-conversion.html"}</script>
+</head><body>
+<main class="ch-container"><article class="art">
+<nav class="ch-breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><a href="articles.html">Articles</a><span class="sep">›</span><span class="current">NNO to UTM</span></nav>
+<h1>Converting Local NNO Coordinates to UTM: A Worked Example</h1>
+<div class="byline">By <strong>Oluwafemi Adebayo</strong>, survey technician and developer · Published 3 December 2026</div>
+
+<p>Field books and old survey plans in many Nigerian towns record points as small local numbers, such as a Northing of 1,250.500 and an Easting of 2,300.250. Those numbers cannot be plotted anywhere until you know which town origin they are measured from. This article walks through the whole conversion, from local values to belt coordinates, UTM and finally latitude and longitude you can open in Google Earth.</p>
+
+<h2>Step 1: understand what a local origin is</h2>
+<p>A local origin is a known station in a town whose position is published on the national grid. Local coordinates are offsets from that station. To get national-grid values you add the origin's Northing and Easting to your local ones. Two things must be right for this to work: you must pick the correct origin for the plan, and you must be sure the plan's local system really is tied to that station. Picking the neighbouring town's origin instead gives a clean-looking answer that is kilometres away from the truth.</p>
+
+<h2>Step 2: add the origin</h2>
+<p>For Ogun State, the origins in the converter are published on the Minna / Nigeria West Belt grid. Take the Abeokuta origin A.T.6, with Northing 347,127.762 m and Easting 103,542.667 m, and a local point at Northing 1,250.500 m and Easting 2,300.250 m.</p>
+<table>
+<tr><th></th><th>Northing (m)</th><th>Easting (m)</th></tr>
+<tr><td>Origin A.T.6 (Abeokuta)</td><td>347,127.762</td><td>103,542.667</td></tr>
+<tr><td>Local point</td><td>1,250.500</td><td>2,300.250</td></tr>
+<tr><td><strong>Sum: Minna West Belt</strong></td><td><strong>348,378.262</strong></td><td><strong>105,842.917</strong></td></tr>
+</table>
+<p>Negative local values are normal, since a point can lie south or west of the origin. Keep the sign when you add, which is why the converter has a +/− button on its input fields.</p>
+
+<h2>Step 3: convert the belt coordinates to UTM</h2>
+<p>Now the point has a position on the West Belt projection (central meridian 4°30′E, scale factor 0.99975). To move it into Minna / UTM zone 31N, the software converts the point to latitude and longitude on the Clarke 1880 ellipsoid and projects it again using the UTM parameters (central meridian 3°E, scale factor 0.9996, false easting 500,000 m). For our example the result is:</p>
+<table>
+<tr><th>System</th><th>Easting (m)</th><th>Northing (m)</th></tr>
+<tr><td>Minna / Nigeria West Belt</td><td>105,842.917</td><td>348,378.262</td></tr>
+<tr><td>Minna / UTM zone 31N</td><td>540,757.704</td><td>790,275.633</td></tr>
+</table>
+<p>The two grids differ because they use different central meridians, scale factors and false origins. The numbers above were calculated with the proj4 library, the same engine behind the converter, so you can reproduce them there.</p>
+
+<h2>Step 4: go to WGS84 for Google Earth and GPS</h2>
+<p>To compare with a GPS reading or open the point on a map, convert to WGS84. This step applies the datum shift described in the <a href="minna-datum-explained.html">Minna Datum guide</a>. The example point comes out at about 7.150432° N, 3.368330° E, which is in Abeokuta, as expected. If a point from the same plan lands in another state, the origin or the belt is wrong.</p>
+
+<h2>Check your work</h2>
+<ul>
+<li>Is the output inside Nigeria, and in the town you expect?</li>
+<li>Does the UTM Easting sit between roughly 166,000 and 834,000 m? Values outside that band mean the wrong zone.</li>
+<li>Do two points you know are 100 m apart come out about 100 m apart? Scale and axis errors show up here first.</li>
+<li>Did you enter Northing in the Northing box? Swapping the pair is the most common mistake.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Why does my converted point look shifted on satellite imagery?</strong> Usually a datum mismatch, or an origin chosen from the wrong plan. Imagery uses WGS84, so convert to WGS84 first, as in Step 4.</p>
+<p><strong>Can I skip Step 2 if my numbers are already large?</strong> Yes. If the Northing is in the hundreds of thousands, it is already on the national grid, so use the Datum Converter tab instead of a local origin.</p>
+
+<div class="note"><strong>Try it:</strong> enter the example above in the <a href="coordinate-converter.html">Coordinate Converter</a> (origin A.T.6, Northing 1250.500, Easting 2300.250) and compare each line with this article. For legal boundary work, use the control and parameters specified by your state Surveyor-General's office.</div>
+<p class="byline">By Oluwafemi Adebayo · <a href="articles.html">All articles</a> · <a href="guides.html">Tool guides</a> · <a href="contact.html">Report a correction</a></p>
+</article></main>
+<script src="js/common.js"></script></body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+<title>Minna Datum Explained: Ellipsoid, WGS84 Shift and Nigeria Belts | ConverterHub</title>
+<meta name="description" content="A practical guide to the Minna Datum used for surveying in Nigeria: its ellipsoid, the shift to WGS84, the West, Mid and East belts, UTM zones and common mistakes.">
+<link rel="canonical" href="https://converterhub.com.ng/minna-datum-explained.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:title" content="Minna Datum Explained – A Practical Guide for Nigerian Surveyors">
+<meta property="og:description" content="Ellipsoid, WGS84 shift, belts and UTM zones: what the Minna Datum means for your survey coordinates.">
+<meta property="og:url" content="https://converterhub.com.ng/minna-datum-explained.html">
+<meta property="og:type" content="article">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%232563eb%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=localStorage.getItem("ch_theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5268090468184213" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Minna Datum Explained: Ellipsoid, WGS84 Shift and Nigeria Belts","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"Oluwafemi Adebayo","jobTitle":"Survey Technician and Developer"},"publisher":{"@type":"Organization","name":"ConverterHub","url":"https://converterhub.com.ng"},"mainEntityOfPage":"https://converterhub.com.ng/minna-datum-explained.html"}</script>
+<style>.art{max-width:760px;margin:0 auto}.art h1{font-size:1.9rem;font-weight:900;line-height:1.25;margin:8px 0 10px}.art h2{font-size:1.25rem;font-weight:800;margin:30px 0 10px}.art p,.art li{font-size:.95rem;line-height:1.8;color:var(--text-secondary);margin-bottom:12px}.art ul{padding-left:22px}.art a{color:var(--brand-primary);font-weight:600}.byline{font-size:.82rem;color:var(--text-muted);margin-bottom:22px}.art table{width:100%;border-collapse:collapse;margin:14px 0}.art th,.art td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:.85rem;text-align:left}.art th{background:var(--bg-subtle);color:var(--text-secondary)}.note{background:var(--bg-subtle);border-left:3px solid var(--brand-primary);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}</style>
+</head>
+<body>
+<main class="ch-container"><article class="art">
+<nav class="ch-breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><a href="articles.html">Articles</a><span class="sep">›</span><span class="current">Minna Datum Explained</span></nav>
+<h1>Minna Datum Explained: Ellipsoid, WGS84 Shift and Nigeria Belts</h1>
+<div class="byline">By <strong>Oluwafemi Adebayo</strong>, survey technician and developer · Published 3 December 2026</div>
+
+<p>A coordinate is only a pair of numbers until you know which datum it belongs to. Two surveyors can record the same corner and write down different Northings and Eastings, and both can be right, because they used different reference systems. In Nigeria the system behind most cadastral and engineering survey work is the Minna Datum. This guide explains what it is and where it goes wrong in practice.</p>
+
+<h2>What the Minna Datum is</h2>
+<p>The Minna Datum is the geodetic datum on which Nigeria's national survey network was computed. It is named after its fundamental point, a base station near Minna in Niger State. It is a regional datum, designed to fit Nigeria's part of the earth's surface well, rather than the whole planet. That is why its numbers differ from the global WGS84 system that your phone and GPS receiver use.</p>
+
+<h2>The numbers behind it</h2>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Ellipsoid</td><td>Clarke 1880 (RGS)</td></tr>
+<tr><td>Semi-major axis (a)</td><td>6,378,249.145 m</td></tr>
+<tr><td>Inverse flattening (1/f)</td><td>293.465</td></tr>
+<tr><td>EPSG code (geographic)</td><td>4263</td></tr>
+<tr><td>Commonly used shift to WGS84</td><td>ΔX −92 m, ΔY −93 m, ΔZ +122 m</td></tr>
+</table>
+<p>The shift is a three-parameter geocentric translation. It is an approximation for the whole country, so expect a few metres of uncertainty. Where you have local control points, a local fit will beat it.</p>
+
+<h2>Why it matters: Minna versus WGS84</h2>
+<p>A GPS receiver or phone reports WGS84. If you take Minna coordinates and treat them as WGS84, or the reverse, the point lands in the wrong place, typically by the order of a hundred metres depending on location. On satellite imagery that is the difference between a plot sitting on its own land and sitting across the road. Boundary overlays in Google Earth that look "shifted" are very often this problem.</p>
+
+<h2>Projections used with the Minna Datum</h2>
+<p>Survey plans in Nigeria are normally in projected coordinates, not latitude and longitude. The two common families are the Nigeria belts and UTM.</p>
+<table>
+<tr><th>Belt</th><th>Central meridian</th><th>False easting</th><th>EPSG</th></tr>
+<tr><td>West Belt</td><td>4°30′ E</td><td>230,738.26 m</td><td>26391</td></tr>
+<tr><td>Mid Belt</td><td>8°30′ E</td><td>670,553.98 m</td><td>26392</td></tr>
+<tr><td>East Belt</td><td>12°30′ E</td><td>1,110,369.70 m</td><td>26393</td></tr>
+</table>
+<p>All three belts use a scale factor of 0.99975, a latitude of origin of 4° N and a false northing of 0. For UTM, Minna / UTM zone 31N is EPSG 26331 and zone 32N is EPSG 26332. Lagos and Ogun fall in zone 31; Abuja and Kano are in zone 32.</p>
+
+<h2>A practical workflow</h2>
+<ol>
+<li>Confirm the datum and projection written on the plan or field book before you touch any numbers.</li>
+<li>If your figures are small local values from a town origin, add the origin's Northing and Easting first. The <a href="coordinate-converter.html">Coordinate Converter</a> does this for 54 Ogun State origins.</li>
+<li>Convert from the belt or UTM coordinates to WGS84 latitude and longitude.</li>
+<li>Check the result against imagery or a known point before you hand it over.</li>
+</ol>
+<p>If you need the output as a Google Earth file, the <a href="dwg-to-kmz.html">CoordCast app</a> turns coordinate lists into KMZ.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing datums in one file.</strong> One point from GPS, the rest from the plan, and nothing lines up.</li>
+<li><strong>Wrong belt or zone.</strong> A point converted with the West Belt parameters when it belongs in the Mid Belt will be hundreds of metres off.</li>
+<li><strong>Swapping Northing and Easting.</strong> Many tools and field books list them in different orders.</li>
+<li><strong>Forgetting the origin.</strong> Local coordinates are meaningless on the national grid until the town origin is added.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Is the Minna Datum the same as WGS84?</strong> No. They use different ellipsoids and different origins, so the same place has different coordinates in each.</p>
+<p><strong>Can I use phone GPS coordinates on a survey plan?</strong> Only after converting them to the datum and projection of the plan, and only for checking, not for boundary definition.</p>
+<p><strong>Which belt does my site fall in?</strong> It depends on longitude. Roughly, the West Belt covers the south-west, the Mid Belt the centre and the East Belt the east. Check the central meridian nearest your site.</p>
+
+<div class="note"><strong>Note:</strong> this article is a practical overview for working surveyors and students. For legal boundary work, follow the instructions of your state Surveyor-General's office and use the control and parameters they specify.</div>
+<p class="byline">Written by Oluwafemi Adebayo, survey technician and developer. Questions or corrections: <a href="contact.html">contact us</a>. Next: <a href="nno-to-utm-conversion.html">a worked NNO to UTM example</a> and <a href="utm-zones-in-nigeria.html">UTM zones in Nigeria</a>. More: <a href="articles.html">all articles</a> · <a href="guides.html">tool guides</a>.</p>
+</article></main>
+<script src="js/common.js"></script>
+</body></html>

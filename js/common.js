@@ -491,7 +491,8 @@ function buildHeader(activePage) {
           ${catNavItems}
           ${imageDD}
           ${allDD}
-          <a href="https://tivorahub.blogspot.com" class="ch-nav-link${activePage === 'guides.html' ? ' active' : ''}" data-i18n="nav_blog">Blog</a>
+          <a href="articles.html" class="ch-nav-link${['articles.html','minna-datum-explained.html','nno-to-utm-conversion.html','utm-zones-in-nigeria.html','land-area-and-plot-sizes-nigeria.html','survey-coordinates-to-google-earth.html'].includes(activePage) ? ' active' : ''}" data-i18n="nav_blog">Articles</a>
+          <a href="guides.html" class="ch-nav-link${activePage === 'guides.html' ? ' active' : ''}">Guides</a>
           <a href="contact.html" class="ch-nav-link${activePage === 'contact.html' ? ' active' : ''}" data-i18n="nav_help">Help</a>
         </nav>
 
@@ -512,7 +513,8 @@ function buildHeader(activePage) {
     <div class="ch-mobile-section">
       <div class="ch-mobile-section-title" data-i18n="nav_home">Main</div>
       <a href="index.html" class="ch-mobile-link${activePage === 'index.html' ? ' active' : ''}"><span class="ml-icon">🏠</span> <span data-i18n="nav_home">Home</span></a>
-      <a href="https://tivorahub.blogspot.com" class="ch-mobile-link${activePage === 'guides.html' ? ' active' : ''}"><span class="ml-icon">📘</span> Guides</a>
+      <a href="guides.html" class="ch-mobile-link${activePage === 'guides.html' ? ' active' : ''}"><span class="ml-icon">📘</span> Guides</a>
+      <a href="articles.html" class="ch-mobile-link${['articles.html','minna-datum-explained.html','nno-to-utm-conversion.html','utm-zones-in-nigeria.html'].includes(activePage) ? ' active' : ''}"><span class="ml-icon">📰</span> Articles</a>
       <a href="about.html" class="ch-mobile-link${activePage === 'about.html' ? ' active' : ''}"><span class="ml-icon">ℹ️</span> <span data-i18n="nav_about">About</span></a>
       <a href="contact.html" class="ch-mobile-link${activePage === 'contact.html' ? ' active' : ''}"><span class="ml-icon">✉️</span> <span data-i18n="nav_contact">Contact</span></a>
     </div>
@@ -647,9 +649,9 @@ function buildFooter() {
         <div class="ch-footer-col">
           <h4 data-i18n="footer_resources">Resources</h4>
           <ul class="ch-footer-links">
-            <li><a href="https://tivorahub.blogspot.com" data-i18n="footer_blog">Blog</a></li>
+            <li><a href="articles.html" data-i18n="footer_blog">Articles</a></li>
             <li><a href="contact.html" data-i18n="footer_help">Help Center</a></li>
-            <li><a href="https://tivorahub.blogspot.com" data-i18n="footer_how">How It Works</a></li>
+            <li><a href="guides.html" data-i18n="footer_how">How-To Guides</a></li>
             <li><a href="contact.html" data-i18n="footer_suggest">Suggest a Tool</a></li>
           </ul>
         </div>

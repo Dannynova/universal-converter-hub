@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head>
+<title>How to Open Survey Coordinates in Google Earth (CSV to KMZ) | ConverterHub</title>
+<meta name="description" content="Step-by-step: turn survey coordinates into a KMZ file for Google Earth, including datum conversion, the longitude-latitude order rule, a minimal KML example and common mistakes.">
+<link rel="canonical" href="https://converterhub.com.ng/survey-coordinates-to-google-earth.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:title" content="How to Open Survey Coordinates in Google Earth (CSV to KMZ)">
+<meta property="og:url" content="https://converterhub.com.ng/survey-coordinates-to-google-earth.html"><meta property="og:type" content="article">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%232563eb%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=localStorage.getItem("ch_theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark");}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5268090468184213" crossorigin="anonymous"></script>
+<style>.art{max-width:760px;margin:0 auto}.art h1{font-size:1.9rem;font-weight:900;line-height:1.25;margin:8px 0 10px}.art h2{font-size:1.25rem;font-weight:800;margin:30px 0 10px}.art p,.art li{font-size:.95rem;line-height:1.8;color:var(--text-secondary);margin-bottom:12px}.art ul,.art ol{padding-left:22px}.art a{color:var(--brand-primary);font-weight:600}.byline{font-size:.82rem;color:var(--text-muted);margin-bottom:22px}.art table{width:100%;border-collapse:collapse;margin:14px 0}.art th,.art td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:.85rem;text-align:left}.art th{background:var(--bg-subtle);color:var(--text-secondary)}.art pre{background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:.8rem;line-height:1.5}.note{background:var(--bg-subtle);border-left:3px solid var(--brand-primary);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Open Survey Coordinates in Google Earth (CSV to KMZ)","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"Oluwafemi Adebayo","jobTitle":"Survey Technician and Developer"},"publisher":{"@type":"Organization","name":"ConverterHub","url":"https://converterhub.com.ng"},"mainEntityOfPage":"https://converterhub.com.ng/survey-coordinates-to-google-earth.html"}</script>
+</head><body>
+<main class="ch-container"><article class="art">
+<nav class="ch-breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><a href="articles.html">Articles</a><span class="sep">›</span><span class="current">Survey Coordinates to Google Earth</span></nav>
+<h1>How to Open Survey Coordinates in Google Earth (CSV to KMZ)</h1>
+<div class="byline">By <strong>Oluwafemi Adebayo</strong>, survey technician and developer · Published 3 December 2026</div>
+
+<p>Clients and colleagues rarely read a list of Northings and Eastings, but almost everyone can open a file in Google Earth and see a boundary on real imagery. Getting your survey coordinates there is simple once you know the three things that go wrong: the datum, the coordinate order, and the file format.</p>
+
+<h2>What KML and KMZ are</h2>
+<p>KML is a plain-text format that describes points, lines and polygons on the earth. KMZ is simply a KML file compressed into a zip archive, which makes it smaller and easier to share. Google Earth opens both. Inside the file, every position is written in WGS84 as longitude, latitude and altitude.</p>
+
+<h2>Step 1: convert your coordinates to WGS84</h2>
+<p>Survey coordinates in Nigeria are usually on the Minna Datum, in UTM or a belt. Google Earth expects WGS84 latitude and longitude, so convert first. If you skip this, the boundary will appear shifted from the imagery by roughly the datum difference described in the <a href="minna-datum-explained.html">Minna Datum guide</a>. The <a href="coordinate-converter.html">Coordinate Converter</a> turns belt, UTM or local origin values into WGS84 decimal degrees. Keep six decimal places, which is about ten centimetres on the ground.</p>
+
+<h2>Step 2: respect the order, longitude first</h2>
+<p>People write coordinates as "latitude, longitude", but KML wants "longitude, latitude". Swapping them is the most common error, and it sends the polygon to another part of the world. A point in Abeokuta, at about 7.15° N and 3.37° E, is written 3.37,7.15,0 in a KML file.</p>
+
+<h2>Step 3: build the file</h2>
+<p>A minimal KML polygon looks like this. The first corner is repeated at the end to close the boundary, and the final 0 is altitude.</p>
+<pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;kml xmlns="http://www.opengis.net/kml/2.2"&gt;
+ &lt;Placemark&gt;
+  &lt;name&gt;Plot A&lt;/name&gt;
+  &lt;Polygon&gt;&lt;outerBoundaryIs&gt;&lt;LinearRing&gt;&lt;coordinates&gt;
+   3.368330,7.150432,0 3.368630,7.150432,0
+   3.368630,7.150732,0 3.368330,7.150732,0
+   3.368330,7.150432,0
+  &lt;/coordinates&gt;&lt;/LinearRing&gt;&lt;/outerBoundaryIs&gt;&lt;/Polygon&gt;
+ &lt;/Placemark&gt;
+&lt;/kml&gt;</pre>
+<p>Save it as plot-a.kml. To make a KMZ, zip the file and rename the archive to plot-a.kmz, or let an app do it for you.</p>
+
+<h2>The easier route: CoordCast</h2>
+<p>Writing KML by hand is fine for one plot. For a list of survey points, <a href="https://play.google.com/store/apps/details?id=com.coordcast.converter" target="_blank" rel="noopener">CoordCast</a> on Android takes a CSV or typed coordinates and produces the KMZ for you, and you can open the result in Google Earth straight from the app. Read more on the <a href="dwg-to-kmz.html">CoordCast page</a>.</p>
+
+<h2>Step 4: open and check</h2>
+<ol>
+<li>In Google Earth on the web or desktop, choose Open or Import and select the KML or KMZ file.</li>
+<li>On a phone, open the file from your files app and choose Google Earth.</li>
+<li>Check the shape against visible features such as roads and buildings. A consistent shift in one direction usually means a datum problem. A polygon in the wrong country means swapped latitude and longitude.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using UTM numbers directly.</strong> KML needs degrees, not metres.</li>
+<li><strong>Treating Minna as WGS84.</strong> Convert first, or the plot will not sit where the pegs are.</li>
+<li><strong>Not closing the polygon.</strong> Repeat the first point at the end.</li>
+<li><strong>Mixed zones.</strong> If points came from different UTM zones, convert each correctly before combining. See <a href="utm-zones-in-nigeria.html">UTM zones in Nigeria</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Can Google Earth read Northing and Easting?</strong> Not directly. Convert to latitude and longitude first.</p>
+<p><strong>Is a KMZ better than a KML?</strong> KMZ is smaller and can bundle images. For a single plot either works.</p>
+<p><strong>Is the Google Earth view legally accurate?</strong> No. Imagery is a visual aid and can be offset by several metres. It does not replace a surveyed boundary.</p>
+
+<p class="byline">By Oluwafemi Adebayo · <a href="articles.html">All articles</a> · <a href="guides.html">Tool guides</a> · <a href="contact.html">Report a correction</a></p>
+</article></main>
+<script src="js/common.js"></script></body></html>
